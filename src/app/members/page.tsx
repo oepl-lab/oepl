@@ -127,14 +127,19 @@ export default function MembersPage() {
                 </div>
 
                 <div className="link-container">
-                  <a href={professor.scholar} target="_blank" rel="noreferrer" className="link">
-                    <BookOpen size={14} className="link-icon" />
-                    Google Scholar
-                  </a>
-                  <a href={`mailto:${professor.email}`} className="link">
-                    <Mail size={14} className="link-icon" />
-                    {professor.email}
-                  </a>
+                  {/* DB 응답 전에는 프로필이 비어 있으므로, 값이 있을 때만 링크를 그린다 */}
+                  {professor.scholar && (
+                    <a href={professor.scholar} target="_blank" rel="noreferrer" className="link">
+                      <BookOpen size={14} className="link-icon" />
+                      Google Scholar
+                    </a>
+                  )}
+                  {professor.email && (
+                    <a href={`mailto:${professor.email}`} className="link">
+                      <Mail size={14} className="link-icon" />
+                      {professor.email}
+                    </a>
+                  )}
                 </div>
 
                 <div>
