@@ -151,43 +151,9 @@
   box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
 }
 
-.contact-map-container {
-  /* 지도를 불러오는 동안 빈 칸 대신 은은하게 깜빡이는 배경을 보여 준다 */
-  background: oklch(96.7% 0.003 264.542); /* gray-100 */
-  animation: map-loading-pulse 1.6s ease-in-out infinite;
-}
-
 .contact-map-container .map {
   display: block;
   border: 0;
-}
-
-.contact-map-container .kakao-map {
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 300ms ease;
-}
-
-.contact-map-container .kakao-map.is-ready {
-  opacity: 1;
-}
-
-.contact-map-container:has(.kakao-map.is-ready),
-.contact-map-container:has(iframe) {
-  animation: none;
-}
-
-@keyframes map-loading-pulse {
-  50% {
-    background: oklch(92.8% 0.006 264.531); /* gray-200 */
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contact-map-container {
-    animation: none;
-  }
 }
 
 .contact-map-container .map-link {
