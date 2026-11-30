@@ -24,7 +24,7 @@ import type {
 
 import { isNewId } from "@/lib/data/ids";
 
-import { loadContent, loadProfessor, saveContent, saveProfessorLocal, seedContent } from "@/lib/data/seed";
+import { emptyContent, emptyProfessor, loadContent, loadProfessor, saveContent, saveProfessorLocal } from "@/lib/data/seed";
 
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
@@ -104,17 +104,17 @@ export async function fetchSiteContent(): Promise<SiteContent> {
   const sb = supabase();
 
   // 교수 프로필은 다른 콘텐츠와 별개로 조회한다. 테이블이 아직 없거나 조회가
-  // 실패해도 나머지 콘텐츠는 보여야 하므로, 실패는 시드 값으로 대체한다.
+  // 실패해도 나머지 콘텐츠는 보여야 하므로, 실패는 빈 프로필로 대체한다.
   const professorPromise: Promise<Professor> = fetchProfessorWithClient(sb)
-    .then((p) => p ?? seedContent.members.professor)
+    .then((p) => p ?? emptyProfessor)
     .catch((err) => {
       console.error("[fetchSiteContent] professor", err);
-      return seedContent.members.professor;
+      return emptyProfessor;
     });
 
-  const seedWith = (professor: Professor): SiteContent => ({
-    ...seedContent,
-    members: { ...seedContent.members, professor },
+  const emptyWith = (professor: Professor): SiteContent => ({
+    ...emptyContent,
+    members: { ...emptyContent.members, professor },
   });
 
   try {
@@ -140,7 +140,7 @@ export async function fetchSiteContent(): Promise<SiteContent> {
 
     if (errors.length > 0) {
       console.error("[fetchSiteContent]", errors.map((e) => e!.message).join("; "));
-      return seedWith(professor);
+      return emptyWith(professor);
     }
 
     const memberGroups = buildMemberGroupsFromRows(membersRes.data ?? []);
@@ -153,7 +153,7 @@ export async function fetchSiteContent(): Promise<SiteContent> {
       (membersRes.data?.length ?? 0) > 0;
 
     if (!hasAnyData) {
-      return seedWith(professor);
+      return emptyWith(professor);
     }
 
     return {
@@ -175,7 +175,7 @@ export async function fetchSiteContent(): Promise<SiteContent> {
     };
   } catch (err) {
     console.error("[fetchSiteContent]", err);
-    return seedWith(await professorPromise);
+    return emptyWith(await professorPromise);
   }
 }
 
