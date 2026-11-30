@@ -151,9 +151,35 @@
   box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
 }
 
+/*
+ * 지도를 불러오는 동안 빈 칸 대신 은은하게 깜빡이는 배경을 보여 준다. 지도가 뜨면
+ * 그 위를 덮는다. iframe 자체는 숨기지 않는다 — 하이드레이션 전에 지도가 먼저
+ * 로드되면 onLoad를 놓쳐, 숨겨 두었다면 지도가 영영 안 보이게 되기 때문이다.
+ */
+.contact-map-container {
+  background: oklch(96.7% 0.003 264.542); /* gray-100 */
+  animation: map-loading-pulse 1.6s ease-in-out infinite;
+}
+
+.contact-map-container.is-loaded {
+  animation: none;
+}
+
 .contact-map-container .map {
   display: block;
   border: 0;
+}
+
+@keyframes map-loading-pulse {
+  50% {
+    background: oklch(92.8% 0.006 264.531); /* gray-200 */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-map-container {
+    animation: none;
+  }
 }
 
 .contact-map-container .map-link {
