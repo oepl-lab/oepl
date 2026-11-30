@@ -9,6 +9,11 @@ import { useLang } from "@/contexts/LangContext";
 import { MapPin, Phone, Mail, ArrowRight } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
 
+/** 자연과학관(8호관) 좌표 — 검색어 대신 좌표로 지정해 위치가 정확하고 검색 단계가 없다 */
+const LAB_COORDS = "35.5425,129.2558";
+const MAP_EMBED_SRC = `https://maps.google.com/maps?q=${LAB_COORDS}&z=17&hl=ko&output=embed`;
+const MAP_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${LAB_COORDS}`;
+
 function useCopySection() {
   const [copied, setCopied] = useState(false);
 
@@ -67,6 +72,7 @@ export default function ContactPage() {
   const addressCopy = useCopySection();
   const phoneCopy = useCopySection();
   const emailCopy = useCopySection();
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   return (
     <>
@@ -203,19 +209,20 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="contact-map-container">
+            <div className={mapLoaded ? "contact-map-container is-loaded" : "contact-map-container"}>
               <iframe
                 title="OEPL Location"
-                src="https://maps.google.com/maps?q=울산대학교+자연과학대학&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                src={MAP_EMBED_SRC}
                 width="100%"
                 height="100%"
                 className="map"
+                onLoad={() => setMapLoaded(true)}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <a
-                href="https://maps.google.com/?q=울산대학교+자연과학대학"
+                href={MAP_DIRECTIONS_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="map-link"
