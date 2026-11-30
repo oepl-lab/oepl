@@ -8,6 +8,11 @@ import Footer from "@/components/Footer";
 import { useLang } from "@/contexts/LangContext";
 import { MapPin, Phone, Mail, ArrowRight } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import KakaoMap, {
+  GOOGLE_DIRECTIONS_URL,
+  HAS_KAKAO_KEY,
+  KAKAO_DIRECTIONS_URL,
+} from "@/components/contact/KakaoMap";
 
 function useCopySection() {
   const [copied, setCopied] = useState(false);
@@ -204,18 +209,9 @@ export default function ContactPage() {
             </div>
 
             <div className="contact-map-container">
-              <iframe
-                title="OEPL Location"
-                src="https://maps.google.com/maps?q=울산대학교+자연과학대학&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="100%"
-                className="map"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              <KakaoMap title="OEPL Location" />
               <a
-                href="https://maps.google.com/?q=울산대학교+자연과학대학"
+                href={HAS_KAKAO_KEY ? KAKAO_DIRECTIONS_URL : GOOGLE_DIRECTIONS_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="map-link"
