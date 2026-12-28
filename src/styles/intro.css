@@ -53,23 +53,22 @@
   margin-top: 2rem;
 }
 
-/* --- 오른쪽: 사진 자리 --- */
+/* --- 오른쪽: 연구실 단체 사진 --- */
 
 .intro-photo-container {
-  display: flex;
+  position: relative;
   width: 100%;
   min-height: 280px;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   border: 1px solid oklch(92.8% 0.006 264.531); /* gray-200 */
   border-radius: var(--radius-lg);
   background: oklch(96.7% 0.003 264.542); /* gray-100 */
 }
 
-.intro-photo-container .placeholder {
-  font-size: var(--text-xs);
-  color: oklch(70.7% 0.022 261.325); /* gray-400 */
+/* 세로 사진이라 위아래가 잘린다 — 사람들이 있는 높이에 맞춘다 */
+.intro-photo-container .intro-photo {
+  object-fit: cover;
+  object-position: 50% 52%;
 }
 
 @media (min-width: 40rem) {
@@ -86,9 +85,5 @@
 
   .intro-photo-container {
     min-height: 420px;
-  }
-
-  .intro-photo-container .placeholder {
-    font-size: var(--text-sm);
   }
 }

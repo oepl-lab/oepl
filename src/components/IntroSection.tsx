@@ -2,6 +2,7 @@
 
 /** 홈 연구실 소개 섹션 (스타일: src/styles/intro.css) */
 
+import Image from "next/image";
 import { useLang } from "@/contexts/LangContext";
 
 export default function IntroSection() {
@@ -41,7 +42,13 @@ export default function IntroSection() {
           </div>
 
           <div className="intro-photo-container">
-            <span className="placeholder">{t.about.profPhoto}</span>
+            <Image
+              src="/intro/lab-members.jpg"
+              alt={t.intro.photoAlt}
+              fill
+              sizes="(min-width: 48rem) 50vw, 100vw"
+              className="intro-photo"
+            />
           </div>
         </div>
       </div>

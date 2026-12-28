@@ -9,6 +9,7 @@ export interface Translations {
     label: string; title: string; tagline: string;
     p1: string; p2: string; p3: string;
     btn1: string; btn2: string;
+    photoAlt: string;
     stats: Array<{ value: string; label: string }>;
   };
   focus: {
@@ -209,6 +210,7 @@ const KR: Translations = {
     p3: "저희 연구실은 유기태양전지(OPV) 효율 향상을 위한 소재·공정·소자 연구를 체계적으로 수행하고 있으며, 국내외 선도 연구 기관과의 협력을 통해 세계 최고 수준의 연구 성과를 목표로 합니다.",
     btn1: "연구 소개 보기",
     btn2: "구성원 소개",
+    photoAlt: "OEPL 연구실 구성원 단체 사진",
     stats: [
       { value: "17.38%", label: "유기태양전지 최고 효율" },
       { value: "50+",    label: "국제 저널 논문" },
@@ -525,6 +527,7 @@ const EN: Translations = {
     p3: "",
     btn1: "Our Research",
     btn2: "Members",
+    photoAlt: "Group photo of the OEPL lab members",
     stats: [
       { value: "17.38%", label: "OPV Record Efficiency" },
       { value: "50+",    label: "Journal Publications" },
