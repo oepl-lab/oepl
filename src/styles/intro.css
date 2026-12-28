@@ -58,34 +58,23 @@
 .intro-photo-container {
   position: relative;
   width: 100%;
-  min-height: 280px;
+  aspect-ratio: 4 / 3; /* 사진 원본과 같은 비율 */
   overflow: hidden;
   border: 1px solid oklch(92.8% 0.006 264.531); /* gray-200 */
   border-radius: var(--radius-lg);
   background: oklch(96.7% 0.003 264.542); /* gray-100 */
 }
 
-/* 사람들이 크게 보이도록 확대한다 — 1.25배를 넘기면 양 끝 사람이 잘린다 */
+/* 사람들을 확대하고, 사진에서 왼쪽 아래로 치우친 무리를 칸 중앙으로 옮긴다 */
 .intro-photo-container .intro-photo {
   object-fit: cover;
-  object-position: 50% 55%;
-  transform: scale(1.25);
-  transform-origin: 39% 65%;
-}
-
-@media (min-width: 40rem) {
-  .intro-photo-container {
-    min-height: 320px;
-  }
+  transform: scale(1.35);
+  transform-origin: 28% 96%;
 }
 
 @media (min-width: 48rem) {
   .intro-content-container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4rem;
-  }
-
-  .intro-photo-container {
-    min-height: 420px;
   }
 }
