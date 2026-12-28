@@ -65,10 +65,12 @@
   background: oklch(96.7% 0.003 264.542); /* gray-100 */
 }
 
-/* 세로 사진이라 위아래가 잘린다 — 사람들이 있는 높이에 맞춘다 */
+/* 사람들이 크게 보이도록 확대한다 — 1.25배를 넘기면 양 끝 사람이 잘린다 */
 .intro-photo-container .intro-photo {
   object-fit: cover;
-  object-position: 50% 52%;
+  object-position: 50% 55%;
+  transform: scale(1.25);
+  transform-origin: 39% 65%;
 }
 
 @media (min-width: 40rem) {

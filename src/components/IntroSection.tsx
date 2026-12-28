@@ -46,7 +46,7 @@ export default function IntroSection() {
               src="/intro/lab-members.jpg"
               alt={t.intro.photoAlt}
               fill
-              sizes="(min-width: 48rem) 50vw, 100vw"
+              sizes="(min-width: 48rem) 63vw, 125vw"
               className="intro-photo"
             />
           </div>
