@@ -231,13 +231,14 @@
 }
 
 .logo-container .logo-img {
-  height: 2rem;
+  /* 368px보다 좁은 화면에서는 메뉴 버튼과 겹치지 않게 줄인다 (8rem = 여백·구분선·메뉴 버튼) */
+  height: min(2rem, calc((100vw - 8rem) / 7.5));
   width: auto;
   object-fit: contain;
 }
 
 .logo-container.is-compact .logo-img {
-  height: 1.5rem;
+  height: min(1.5rem, 6.5vw); /* 좁은 화면에서 닫기 버튼과의 간격 확보 */
 }
 
 .logo-container .logo-bar {
