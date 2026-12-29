@@ -92,7 +92,7 @@
 
 .hero-copy-container .subtitle {
   margin-bottom: 0.75rem;
-  font-size: var(--text-base);
+  font-size: min(var(--text-base), 4.2vw); /* 좁은 휴대폰에서도 한 줄 유지 */
   font-weight: var(--font-weight-medium);
   line-height: var(--leading-normal);
   color: #ffffff;
@@ -108,7 +108,7 @@
 
 .hero-copy-container .hero-title {
   margin-bottom: 2rem;
-  font-size: var(--text-2xl);
+  font-size: min(var(--text-2xl), 5.8vw); /* 좁은 휴대폰에서도 한 줄 유지 */
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   letter-spacing: 0.025em;
