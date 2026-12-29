@@ -293,6 +293,22 @@
    BREAKPOINTS — lg 이상에서 데스크톱 내비를 켜고 모바일 요소를 숨긴다
    ============================================================ */
 
+/* 아주 작은 휴대폰(320px대) — 울산대학교 로고를 빼고 OEPL 로고만 원래 크기로 */
+@media (max-width: 359.98px) {
+  .logo-container .logo-link:first-child,
+  .logo-container .logo-bar {
+    display: none;
+  }
+
+  .logo-container .logo-img {
+    height: 2rem;
+  }
+
+  .logo-container.is-compact .logo-img {
+    height: 1.5rem;
+  }
+}
+
 @media (min-width: 64rem) {
   .header-nav-container,
   .header-util-container {
