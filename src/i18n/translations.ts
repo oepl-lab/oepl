@@ -195,7 +195,7 @@ export interface Translations {
 const KR: Translations = {
   header: { login: "로그인" },
   hero: {
-    subtitle: "Organic Electronic Physics Labotory",
+    subtitle: "Organic Electronic Physics Laboratory",
     title: "OEPL 유기전자물리 연구실",
     desc: "유기전자물리 연구실에서는 유기반도체를 이용한 전자 소자를 개발하는 연구를 진행하고 있습니다. 특히 유기태양전지 개발에 집중하며, 세계 최고 수준의 효율 달성을 목표로 합니다.",
     btn1: "연구 분야 보기",
@@ -512,7 +512,7 @@ const KR: Translations = {
 const EN: Translations = {
   header: { login: "Log in" },
   hero: {
-    subtitle: "Organic Electronic Physics Labotory",
+    subtitle: "Organic Electronic Physics Laboratory",
     title: "OEPL 유기전자물리 연구실",
     desc: "We develop electronic devices using organic semiconductors, with a special focus on organic solar cells. Our goal is to achieve world-class efficiency and drive next-generation energy technology.",
     btn1: "Our Research",
@@ -520,7 +520,7 @@ const EN: Translations = {
   },
   intro: {
     label: "About Our Lab",
-    title: "Organic Electronic\nPhysics\u00a0Labotory(OEPL)",
+    title: "Organic Electronic\nPhysics\u00a0Laboratory(OEPL)",
     tagline: "Light into Energy, Research into the Future.",
     p1: "Our lab is dedicated to the development of advanced electronic devices based on semiconductors. We focus on organic photovoltaics (OPVs), perovskite solar cells (PSCs), organic field-effect transistors (OFETs), and device physics, including charge transport, interfacial engineering, and comprehensive energy-loss analysis using Korea's only independently established energy-loss analysis system for organic solar cells.",
     p2: "In addition, we actively collaborate with leading universities and research institutes in Korea and abroad to drive advances in electronic device technologies.",
